@@ -1,16 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 
-import { connectToSphero, disconnectSphero } from "@/BLE-api/apiClient";
-
 export default function Home() {
-  const [device, setDevice] = useState<BluetoothDevice | null>(null);
-  const [server, setServer] = useState<BluetoothRemoteGATTServer | null>(null);
-  const [service, setService] = useState<BluetoothRemoteGATTService | null>(
-    null,
-  );
-  const [characteristic, setCharacteristic] =
-    useState<BluetoothRemoteGATTCharacteristic | null>(null);
+  const device = {
+    name: "Test"
+  }
+  
+  const handleConnect = () => {};
+  const handleDisconnect = () => {};
 
   return (
     <>
@@ -20,13 +17,16 @@ export default function Home() {
           <h1>Sphero Controller</h1>
         </div>
         {!device ? (
-          <Button onClick={connectToSphero}>Connect</Button>
+          <Button onClick={handleConnect}>Connect</Button>
         ) : (
-          <Button onClick={disconnectSphero}>Disconnect</Button>
+          <Button onClick={handleDisconnect}>Disconnect</Button>
         )}
       </section>
 
       <section>
+      {
+        !device ? (<div>Device connected: {device.name}</div>) : (<div></div>)
+      }
         {device ? (
           <div>Device connected: {device.name}</div>
         ) : (
