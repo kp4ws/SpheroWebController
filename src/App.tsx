@@ -1,14 +1,21 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Home from "@/pages";
-import Dashboard from "@/pages/dashboard";
+import { BrowserRouter } from "react-router-dom";
+import AppRoutes from "@/AppRoutes";
+import NavBar from "@/components/Navbar";
 
 function App() {
+  
+
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-      </Routes>
+      <div className="min-h-screen bg-background text-foreground">
+        <header>
+          <NavBar />
+        </header>
+        <main>
+          <AppRoutes />
+        </main>
+        <footer></footer>
+      </div>
     </BrowserRouter>
   );
 }

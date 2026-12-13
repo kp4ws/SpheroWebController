@@ -5,8 +5,6 @@ import App from "./App.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <div className="bg-blue-500 min-h-screen">
-      <App />
-    </div>
+    <App />
   </StrictMode>,
 );

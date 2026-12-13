@@ -1,41 +1,46 @@
 import { Button } from "@/components/ui/button";
+import useDevice from "@/hooks/useDevice";
 import { useState } from "react";
 
 export default function Home() {
-  const device = {
-    name: "Test"
-  }
-  
-  const handleConnect = () => {};
-  const handleDisconnect = () => {};
+  const [connect, disconnect] = useDevice();
 
   return (
-    <>
-      <section>
-        <div className="hero"></div>
+    <div className="mt-5 p-6">
+
+      <section className="mb-10">
+        <div className=""></div>
         <div>
           <h1>Sphero Controller</h1>
         </div>
-        {!device ? (
-          <Button onClick={handleConnect}>Connect</Button>
-        ) : (
-          <Button onClick={handleDisconnect}>Disconnect</Button>
-        )}
+
+        <div className="mb-2">
+          <Button onClick={connect}>Connect</Button>
+        </div>
+
+        <div className="">
+          <div>Device connected:</div>
+        </div>
+
       </section>
 
+      {/* CONTROLS SECTION */}
       <section>
-      {
-        !device ? (<div>Device connected: {device.name}</div>) : (<div></div>)
-      }
-        {device ? (
-          <div>Device connected: {device.name}</div>
-        ) : (
-          <div>Device not connected ...</div>
-        )}
+        <div>
+          <p className="font-bold">Controls</p>
+        </div>
+        <div>
+          {/* TODO: add callbacks for these buttons */}
+          <Button >Forward</Button>
+          <Button >Left</Button>
+          <Button >Right</Button>
+          <Button >Back</Button>
+        </div>
+        <div>
+          <Button >Read Value</Button>
+        </div>
       </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    </div>
   );
 }
